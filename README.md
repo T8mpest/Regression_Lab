@@ -31,6 +31,10 @@ Balanced accuracy averages the fraction of defects detected and the fraction of 
 
 The fault types were known when the rules were designed. Similar templates recur in both splits. These scores describe the checks on this dataset. They cannot establish how frequently any particular language model makes mistakes.
 
+## Separate LLM pilot
+
+[Explore the 48 saved lists and their flags](pilot/README.md). A conversational LLM wrote two lists for each test transcript in one non-blind session. The pilot reuses the thresholds from the main study. Its rejection counts are reported separately and do not enter the accuracy table.
+
 ## Reproduce the study
 
 Python 3.10 or later with its standard library is sufficient. The reference run used Python 3.12. Download the [source archive](https://github.com/T8mpest/Regression_Lab/archive/refs/heads/main.zip) or clone the repository. Run these commands from its root.
@@ -39,9 +43,10 @@ Python 3.10 or later with its standard library is sufficient. The reference run 
 python3 -m unittest discover -s tests -v
 python3 benchmark.py
 python3 demo.py
+python3 score_pilot.py
 ```
 
-On Windows use `py -3` in place of `python3`. In a Git checkout, run `git diff --exit-code -- data results` afterwards. A clean diff means the regenerated outputs match the published snapshot. The offline commands use no credentials or external services.
+On Windows use `py -3` in place of `python3`. In a Git checkout, run `git diff --exit-code -- data results pilot` afterwards. A clean diff means the regenerated outputs match the published snapshot. The offline commands use no credentials or external services.
 
 ## Check the numbers
 

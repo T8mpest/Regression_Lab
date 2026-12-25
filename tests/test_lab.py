@@ -141,3 +141,23 @@ class ViewerTests(unittest.TestCase):
         for variant, expected in (("opposite", [1, 1, 0, 0]),
                                   ("swap", [1, 0, 1, 1]), ("free", [1, 1, 0, 0])):
             self.assertEqual(group[indices.index(variant)][3], expected)
+
+
+class PilotTests(unittest.TestCase):
+    def test_pilot_rejections(self):
+        from score_pilot import evaluate
+        rows = evaluate()
+        self.assertEqual(len(rows), 48)
+        for style, expected in (("literal", [1, 1, 1, 1]), ("paraphrase", [24, 24, 1, 1])):
+            batch = [r for r in rows if r["style"] == style]
+            self.assertEqual(len(batch), 24)
+            self.assertEqual([sum(r[m] for r in batch) for m in b.METHODS], expected)
+            self.assertEqual([r["meeting"] for r in batch if r["hybrid"]], ["M35"])
+
+    def test_pilot_keeps_the_repeated_date_discrepancy(self):
+        from score_pilot import PILOT, read_rows
+        examples = read_rows(PILOT / "lists.tsv", "\t")
+        seen = [r["due2"] for r in examples if r["meeting"] == "M35"]
+        self.assertEqual(seen, ["2027-02-09", "2027-02-09"])
+        ref = next(b.build(34, b.read_scenarios()[34]))["reference"]
+        self.assertEqual(ref[1]["due"], "2027-02-11")

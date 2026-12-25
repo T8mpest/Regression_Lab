@@ -1,0 +1,49 @@
+meeting	style	owner1	due1	action1	owner2	due2	action2
+M13	literal	Alex	2027-01-16	Update 4 product descriptions	Max	2027-01-18	Hide the discontinued product category
+M13	paraphrase	Alex	2027-01-16	Revise the descriptions of 4 products	Max	2027-01-18	Conceal the category for discontinued products
+M14	literal	Maya	2027-01-17	Validate 18 invoice totals	Sara	2027-01-20	Release the pending vendor payment
+M14	paraphrase	Maya	2027-01-17	Verify the totals on 18 invoices	Sara	2027-01-20	Release the outstanding payment to the supplier
+M15	literal	Noor	2027-01-18	Record 3 short tutorials	Dan	2027-01-22	Enable subtitles for the training series
+M15	paraphrase	Noor	2027-01-18	Create recordings of 3 brief tutorials	Dan	2027-01-22	Turn on subtitles for the training series
+M16	literal	Leo	2027-01-19	Repair 5 broken links	Iris	2027-01-24	Hide the homepage banner
+M16	paraphrase	Leo	2027-01-19	Fix 5 broken links	Iris	2027-01-24	Conceal the banner on the home page
+M17	literal	Nina	2027-01-20	Analyze 10 support tickets	Eva	2027-01-22	Raise the priority of the export issue
+M17	paraphrase	Nina	2027-01-20	Examine 10 support tickets	Eva	2027-01-22	Assign a higher priority to the export problem
+M18	literal	Max	2027-01-21	Schedule 2 team workshops	Sam	2027-01-24	Approve the workshop catering request
+M18	paraphrase	Max	2027-01-21	Set dates for 2 team workshops	Sam	2027-01-24	Sign off on the catering request for the workshop
+M19	literal	Sara	2027-01-22	Pack 24 demo devices	Bo	2027-01-26	Cancel the reserved courier pickup
+M19	paraphrase	Sara	2027-01-22	Package 24 demonstration units	Bo	2027-01-26	Cancel the scheduled collection by the courier
+M20	literal	Dan	2027-01-23	Recruit 8 survey participants	Alex	2027-01-28	Open the pilot registration form
+M20	paraphrase	Dan	2027-01-23	Find 8 people to take part in the survey	Alex	2027-01-28	Make the pilot sign-up form available
+M21	literal	Iris	2027-01-24	Audit 14 expense reports	Maya	2027-01-26	Freeze the travel allowance
+M21	paraphrase	Iris	2027-01-24	Conduct an audit of 14 expense reports	Maya	2027-01-26	Put the travel allowance on hold
+M22	literal	Eva	2027-01-25	Prepare 6 lesson plans	Noor	2027-01-28	Extend the deadline for final essays
+M22	paraphrase	Eva	2027-01-25	Draw up plans for 6 lessons	Noor	2027-01-28	Move the deadline for final essays to a later date
+M23	literal	Sam	2027-01-26	Migrate 3 project boards	Leo	2027-01-30	Archive the previous sprint backlog
+M23	paraphrase	Sam	2027-01-26	Transfer 3 project boards	Leo	2027-01-30	Move the previous sprint’s backlog into the archive
+M24	literal	Bo	2027-01-27	Photograph 12 new products	Nina	2027-02-01	Publish the winter collection page
+M24	paraphrase	Bo	2027-01-27	Take photos of 12 new products	Nina	2027-02-01	Put the winter collection page online
+M25	literal	Alex	2027-01-28	Tag 25 training examples	Max	2027-01-30	Include the validation split
+M25	paraphrase	Alex	2027-01-28	Label 25 training examples	Max	2027-01-30	Include the validation subset
+M26	literal	Maya	2027-01-29	Clean 7 storage racks	Sara	2027-02-01	Open the east loading entrance
+M26	paraphrase	Maya	2027-01-29	Clean 7 racks used for storage	Sara	2027-02-01	Open the loading entrance on the east side
+M27	literal	Noor	2027-01-30	Proofread 4 policy documents	Dan	2027-02-03	Accept the proposed wording changes
+M27	paraphrase	Noor	2027-01-30	Check 4 policy documents for writing errors	Dan	2027-02-03	Agree to the suggested revisions to the wording
+M28	literal	Leo	2027-01-31	Calibrate 5 temperature sensors	Iris	2027-02-05	Start the overnight monitoring session
+M28	paraphrase	Leo	2027-01-31	Perform calibration on 5 temperature sensors	Iris	2027-02-05	Begin the overnight monitoring session
+M29	literal	Nina	2027-02-01	Reconcile 9 bank transfers	Eva	2027-02-03	Increase the daily spending limit
+M29	paraphrase	Nina	2027-02-01	Carry out reconciliation for 9 bank transfers	Eva	2027-02-03	Raise the daily spending cap
+M30	literal	Max	2027-02-02	Deliver 16 sample kits	Sam	2027-02-05	Approve the packaging design
+M30	paraphrase	Max	2027-02-02	Bring 16 sample kits to their destination	Sam	2027-02-05	Sign off on the packaging design
+M31	literal	Sara	2027-02-03	Redesign 3 dashboard widgets	Bo	2027-02-07	Show the weekly retention chart
+M31	paraphrase	Sara	2027-02-03	Revise the design of 3 dashboard widgets	Bo	2027-02-07	Display the weekly retention graph
+M32	literal	Dan	2027-02-04	Order 20 office chairs	Alex	2027-02-09	Confirm the furniture delivery appointment
+M32	paraphrase	Dan	2027-02-04	Place an order for 20 office chairs	Alex	2027-02-09	Confirm the appointment for furniture delivery
+M33	literal	Iris	2027-02-05	Scan 35 signed forms	Maya	2027-02-07	Lock the document archive
+M33	paraphrase	Iris	2027-02-05	Make scans of 35 signed forms	Maya	2027-02-07	Put the document archive under lock
+M34	literal	Eva	2027-02-06	Collect 11 mentor biographies	Noor	2027-02-09	Activate the mentor matching service
+M34	paraphrase	Eva	2027-02-06	Gather biographies for 11 mentors	Noor	2027-02-09	Switch on the service for matching mentors
+M35	literal	Sam	2027-02-07	Benchmark 4 search algorithms	Leo	2027-02-09	Enable the query result cache
+M35	paraphrase	Sam	2027-02-07	Measure the performance of 4 search algorithms	Leo	2027-02-09	Turn on caching for query results
+M36	literal	Bo	2027-02-08	Review 6 proposed layouts	Nina	2027-02-13	Keep the existing navigation menu
+M36	paraphrase	Bo	2027-02-08	Examine 6 proposed layouts	Nina	2027-02-13	Retain the current navigation menu
