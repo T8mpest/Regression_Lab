@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Регресійні перевірки протоколів зустрічей</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#182e2c;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:35px 30px 60px}h1{font:normal clamp(31px,4vw,47px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:8px 0 12px}
+h2{font-size:21px;margin:26px 0 12px}p{margin:8px 0 16px}small,.top,label{font-size:13px;font-weight:600;color:#46605b}
+.top{letter-spacing:.1em;color:#026c5a;text-transform:uppercase}select{font:inherit;background:white;border:1px solid #879c93;border-radius:4px;padding:8px;margin-left:7px;color:inherit}
+.controls,.grid,.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.grid{align-items:stretch;gap:22px;margin-top:18px}
+article{flex:1;background:#fff;border-top:3px solid #899892;padding:14px 18px}
+article+article{border-color:#b25131}article div{padding:9px 0}article div+div{border-top:1px solid #e1e4dc}strong{display:block;color:#385751;font-size:13px;margin-bottom:4px}
+mark{color:#95391d;background:#fff1df}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 5px;text-align:right;border-bottom:1px solid #d5dad3}th:first-child{text-align:left}
+thead th{color:#4b655f;font-size:13px}tbody th{font-weight:500}.bad{color:#a63616;font-weight:bold}.good{color:#016959}
+.line{width:60%;height:8px;background:#dfe3dd}.line i{display:block;height:100%;background:#167764}.score{flex-wrap:nowrap;justify-content:flex-end}
+.note{font-size:14px;color:#49615c}#verdict{border-left:3px solid #c36e2f;padding-left:13px;margin:15px 0}
+@media(max-width:670px){main{padding:20px 14px}article{flex-basis:100%}.grid{gap:8px}.line{display:none}table,thead th{font-size:12px}th,td{padding:8px 3px}.controls{gap:6px}select{max-width:72vw}}
+th{overflow-wrap:anywhere}select:focus-visible{outline:2px solid #027665;outline-offset:3px}
+#reason{font-size:15px;margin-top:-5px;color:#425650}
+@media(max-width:480px){table{table-layout:fixed}td,th{font-size:12px}th:first-child{width:31%}td:last-child{white-space:normal}article{min-width:0}label{width:100%;display:flex;align-items:center;justify-content:space-between}select{font-size:16px;width:70%;padding:7px}.score{gap:0}h2{font-size:18px}}
+</style></head><body>
+<main><div class="top">Інженерія програмного забезпечення · ХНЕУ · 2027</div>
+<h1>Які помилки в протоколі помітить тест?</h1>
+<p>Оберіть одну з 24 синтетичних зустрічей та варіант її протоколу. Для кожної версії показано рішення чотирьох перевірок.</p>
+<div class="controls"><label>Зустріч<select id="meeting"></select></label><label>Варіант<select id="variant"></select></label></div>
+<section aria-live="polite">
+<div class="grid"><article id="gold"></article><article id="candidate"></article></div>
+<div id="verdict"></div><p id="reason"></p>
+<table><thead><tr><th>Метод</th><th>Рішення тесту</th><th>Оцінка рішення</th></tr></thead><tbody id="checks"></tbody></table>
+</section>
+<h2>Підсумок для 288 тестових протоколів</h2>
+<table><thead><tr><th>Метод</th><th>Виявлено помилок</th><th>Хибних тривог</th><th>Збалансована точність</th></tr></thead>
+<tbody>@BARS@</tbody></table>
+<p class="note">Збалансована точність дорівнює середньому між часткою виявлених помилок і часткою прийнятих коректних протоколів. Ще 12 зустрічей використано для налаштування порогів.</p>
+<p class="note">Усі зміни внесено програмно. Дослід вимірює здатність тестів розпізнавати задані типи помилок. Частоту помилок мовної моделі не вимірювали.</p></main>
+<script>
+const [methods,types,records]=@DATA@;
+const get=id=>document.getElementById(id),meet=get('meeting'),variant=get('variant');
+Object.keys(records).forEach(id=>meet.add(new Option(id,id)));
+types.forEach((v,i)=>variant.add(new Option(v,i)));
+variant.value="11";
+function display(target,title,rows,ref){
+ const el=get(target); el.replaceChildren();
+ const label=document.createElement('small');label.textContent=title;el.append(label);
+ rows.forEach((r,i)=>{
+  const div=document.createElement('div'), head=document.createElement('strong');
+  const diff=(text,flag)=>{let item=document.createElement(flag?'mark':'span');item.textContent=text;return item};
+  const old=ref?.[i];
+  head.append(diff(r.owner,ref&&old?.owner!==r.owner),' · ',diff(r.due,ref&&old?.due!==r.due));
+  div.append(head,diff(r.action,ref&&old?.action!==r.action));el.append(div);
+ });
+}
+function refresh(){
+ const [a,b,bad,flags]=records[meet.value][+variant.value];
+ display('gold','Еталон',a);display('candidate','Версія для перевірки',b,a);
+ const hits=flags.filter(Boolean).length;
+ get('verdict').textContent=bad
+   ? 'У протоколі є помилка. Успішних перевірок — '+hits+' із 4.'
+   : 'Протокол коректний. Хибних тривог — '+hits+' з 4.';
+ const notes=[
+  'Усі поля й порядок завдань збігаються з еталоном.',
+  'Обидва завдання збережено. Точне порівняння враховує навіть порядок елементів.',
+  'У першому завданні додано одне слово. За умовами експерименту це допустиме формулювання.',
+  'За умовами експерименту переказ зберігає зміст. Частина слів відрізняється від еталона.',
+  'Перше завдання отримала інша людина. Пара «виконавець і строк» змінилася.',
+  'Строк першого завдання перенесено на один день. Перевірка дат це виявляє.',
+  'У версії для перевірки бракує другого завдання.',
+  'Третє завдання не згадувалося під час зустрічі.',
+  'Виконавці обмінялися завданнями. Слова й частоти їх появи ті самі, тому лексична перевірка пропускає помилку.',
+  'Слово «not» змінює зміст доручення. Гібридна перевірка враховує його окремо.',
+  'Кількість у першому завданні зросла на одиницю. Гібридна перевірка порівнює числа.',
+  'У другому завданні дієслово замінили на протилежне за змістом. Виконавці, дати, числа та кількість заперечень збігаються. Гібридна перевірка пропускає цю помилку.'
+ ];
+ get('reason').textContent=notes[+variant.value];
+ const t=get('checks');t.replaceChildren();
+ flags.forEach((x,i)=>{const r=t.insertRow(),h=document.createElement('th');h.textContent=methods[i];r.append(h);
+ r.insertCell().textContent=x?'Відхилено':'Прийнято';
+ const c=r.insertCell(),ok=Boolean(x)===bad;c.className=ok?'good':'bad';
+ c.textContent=ok?'Правильно':bad?'Пропущено помилку':'Хибна тривога';
+ });
+}
+meet.onchange=variant.onchange=refresh;refresh();
+</script></body></html>
